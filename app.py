@@ -149,7 +149,7 @@ def download_report():
     pdf.set_font("Arial", 'B', 10)
     pdf.cell(0, 10, txt="DISCLAIMER: This is an AI prediction and not a medical diagnosis. Please consult a doctor.", ln=True, align='C')
 
-    response = make_response(pdf.output(dest='S').encode('latin-1'))
+    response = make_response(bytes(pdf.output()))
     response.headers['Content-Type'] = 'application/pdf'
     response.headers['Content-Disposition'] = 'attachment; filename=Sleep_Report.pdf'
     return response
